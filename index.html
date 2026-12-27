@@ -19,11 +19,11 @@
   --accent-alert: #ef4444;
   --accent-admin: #8b5cf6;
   --accent-warning: #f59e0b;
+  --patterns: #3b82f6;
+  --sparring: #ec4899;
   --gold: #fbbf24;
   --silver: #cbd5e1;
   --bronze: #d97706;
-  --patterns: #3b82f6;
-  --sparring: #ec4899;
   --radius-md: 12px;
   --radius-lg: 20px;
   --shadow: 0 4px 6px -1px rgba(0,0,0,0.3), 0 2px 4px -1px rgba(0,0,0,0.15);
@@ -92,7 +92,6 @@ main {
 .btn-success:hover { background-color: #059669; transform: translateY(-1px); }
 .btn-back { background-color: rgba(255,255,255,0.1); color: var(--text-main); border: 1px solid rgba(255,255,255,0.2); font-size: 0.9rem; }
 .btn-back:hover { background-color: var(--bg-body); color: white; }
-.btn-sm { padding: 0.35rem 0.75rem; font-size: 0.8rem; }
 
 .filter-card {
   background-color: var(--bg-panel);
@@ -229,92 +228,110 @@ select option { background-color: var(--bg-panel); color: var(--text-main); }
 .badge-sparring { background: rgba(236,72,153,0.2); color: var(--sparring); border: 1px solid rgba(236,72,153,0.3); }
 .badge-count { background: rgba(255,255,255,0.1); color: var(--text-main); border: 1px solid rgba(255,255,255,0.2); }
 
-.categories-grid {
+.categories-list {
   padding: 1.5rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
 }
-.category-card {
+.category-row {
   background: rgba(0,0,0,0.2);
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: var(--radius-md);
-  padding: 1rem;
+  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
   transition: var(--transition);
 }
-.category-card:hover {
+.category-row:hover {
   border-color: var(--accent-primary);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  background: rgba(0,0,0,0.3);
 }
-.category-card.disc-patterns { border-left: 4px solid var(--patterns); }
-.category-card.disc-sparring { border-left: 4px solid var(--sparring); }
+.category-row.disc-patterns { border-left: 4px solid var(--patterns); }
+.category-row.disc-sparring { border-left: 4px solid var(--sparring); }
 
-.category-header {
+.category-info {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px dashed rgba(255,255,255,0.1);
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
 }
 .category-name {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   color: var(--text-main);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 .category-disc-tag {
   font-size: 0.7rem;
-  padding: 2px 8px;
+  padding: 2px 10px;
   border-radius: 10px;
   font-weight: 700;
   text-transform: uppercase;
 }
 .category-disc-tag.patterns { background: rgba(59,130,246,0.2); color: var(--patterns); }
 .category-disc-tag.sparring { background: rgba(236,72,153,0.2); color: var(--sparring); }
+.category-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 
-.rankings-list { display: flex; flex-direction: column; gap: 6px; }
-.ranking-row {
+.rankings-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rank-slot {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 8px;
-  background: rgba(255,255,255,0.03);
-  border-radius: 8px;
+  gap: 6px;
+  background: var(--bg-input);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 4px 8px 4px 4px;
+  min-width: 180px;
   transition: var(--transition);
 }
-.ranking-row:hover { background: rgba(255,255,255,0.06); }
+.rank-slot.has-value { border-color: var(--accent-secondary); background: rgba(16,185,129,0.08); }
+.rank-slot:focus-within { border-color: var(--accent-primary); box-shadow: 0 0 0 2px rgba(59,130,246,0.2); }
+
 .rank-medal {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   flex-shrink: 0;
   color: #0f172a;
 }
-.rank-1 { background: linear-gradient(135deg, #fbbf24, #f59e0b); box-shadow: 0 0 10px rgba(251,191,36,0.4); }
-.rank-2 { background: linear-gradient(135deg, #e2e8f0, #94a3b8); box-shadow: 0 0 10px rgba(203,213,225,0.3); }
-.rank-3 { background: linear-gradient(135deg, #d97706, #b45309); color: white; box-shadow: 0 0 10px rgba(217,119,6,0.3); }
+.rank-1 { background: linear-gradient(135deg, #fbbf24, #f59e0b); box-shadow: 0 0 8px rgba(251,191,36,0.4); }
+.rank-2 { background: linear-gradient(135deg, #e2e8f0, #94a3b8); box-shadow: 0 0 8px rgba(203,213,225,0.3); }
+.rank-3 { background: linear-gradient(135deg, #d97706, #b45309); color: white; box-shadow: 0 0 8px rgba(217,119,6,0.3); }
 
 .rank-select {
   flex: 1;
   min-width: 0;
-  padding: 0.4rem 0.6rem;
-  font-size: 0.85rem;
-  background-color: var(--bg-input);
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 8px;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.82rem;
+  background-color: transparent;
+  border: none;
   color: var(--text-main);
+  cursor: pointer;
 }
-.rank-select.has-value { border-color: var(--accent-secondary); background: rgba(16,185,129,0.1); }
-.rank-select:focus { outline: none; border-color: var(--accent-primary); }
+.rank-select:focus { outline: none; }
+.rank-select option { background-color: var(--bg-panel); color: var(--text-main); }
 
 .empty-state {
   text-align: center;
@@ -329,13 +346,8 @@ select option { background-color: var(--bg-panel); color: var(--text-main); }
   margin-bottom: 1rem;
   opacity: 0.5;
 }
-.empty-state h3 {
-  color: var(--text-main);
-  margin-bottom: 0.5rem;
-}
-.empty-state p {
-  color: var(--text-muted);
-}
+.empty-state h3 { color: var(--text-main); margin-bottom: 0.5rem; }
+.empty-state p { color: var(--text-muted); }
 
 .status-bar {
   padding: 1rem;
@@ -346,9 +358,7 @@ select option { background-color: var(--bg-panel); color: var(--text-main); }
   border: 1px solid transparent;
 }
 .status-info { background: rgba(59,130,246,0.1); color: var(--accent-primary); border-color: rgba(59,130,246,0.2); }
-.status-success { background: rgba(16,185,129,0.1); color: var(--accent-secondary); border-color: rgba(16,185,129,0.2); }
 .status-error { background: rgba(239,68,68,0.1); color: var(--accent-alert); border-color: rgba(239,68,68,0.2); }
-.status-warning { background: rgba(245,158,11,0.1); color: var(--accent-warning); border-color: rgba(245,158,11,0.2); }
 
 .loading {
   display: inline-block;
@@ -408,9 +418,18 @@ select option { background-color: var(--bg-panel); color: var(--text-main); }
   font-size: 0.85rem;
 }
 
+@media (max-width: 900px) {
+  .category-row {
+    grid-template-columns: 1fr;
+  }
+  .rankings-row {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .rank-slot { min-width: 150px; flex: 1; }
+}
 @media (max-width: 768px) {
   .nav-container { flex-direction: column; align-items: flex-start; }
-  .categories-grid { grid-template-columns: 1fr; }
   .team-header { flex-direction: column; align-items: flex-start; }
 }
 </style>
@@ -441,11 +460,7 @@ select option { background-color: var(--bg-panel); color: var(--text-main); }
         <select id="filterTeam"><option value="ALL">All Teams</option></select>
       </div>
       <div class="filter-group">
-        <label><i class="fas fa-layer-group"></i> Category</label>
-        <select id="filterCategory"><option value="ALL">All Categories</option></select>
-      </div>
-      <div class="filter-group">
-        <label><i class="fas fa-medal"></i> Discipline</label>
+        <label><i class="fas fa-layer-group"></i> Discipline</label>
         <select id="filterDiscipline">
           <option value="ALL">All Disciplines</option>
           <option value="patterns">Patterns (Tul)</option>
@@ -453,12 +468,8 @@ select option { background-color: var(--bg-panel); color: var(--text-main); }
         </select>
       </div>
       <div class="filter-group">
-        <label><i class="fas fa-venus-mars"></i> Gender</label>
-        <select id="filterGender">
-          <option value="ALL">All Genders</option>
-          <option value="male">Male</option>
-          <option value="female">Female</option>
-        </select>
+        <label><i class="fas fa-list"></i> Category</label>
+        <select id="filterCategory"><option value="ALL">All Categories</option></select>
       </div>
       <div class="filter-group" style="align-self: flex-end;">
         <button class="btn btn-secondary" id="clearFiltersBtn" style="width:100%;"><i class="fas fa-times"></i> Clear Filters</button>
@@ -482,27 +493,28 @@ const SUPABASE_URL = "https://cziwnycosdxeuacslcza.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6aXdueWNvc2R4ZXVhY3NsY3phIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY3MTkxMDAsImV4cCI6MjA4MjI5NTEwMH0.7OvfatHP7RAp6JS1F5hMlwfdSDgpN7EXsY2SVMoFSoY";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-let allTeams = [];
-let allRankings = [];
-let allCompetitors = [];
-let pendingChanges = {};
+let allRows = [];          // all rows from patterns_categories + sparring_categories
+let allWinners = [];       // bracket_winners rows
+let pendingChanges = {};   // key -> { winner_name, placement_1..3b } or null
 
 async function loadData() {
   document.getElementById('statusArea').innerHTML = '<div class="status-bar status-info"><span class="loading"></span> Loading data...</div>';
   document.getElementById('teamsContainer').innerHTML = '';
 
   try {
-    const [teamsRes, rankingsRes, compRes] = await Promise.all([
-      sb.from('teams').select('*').order('team_name', { ascending: true }),
-      sb.from('team_rankings').select('*'),
-      sb.from('competitors').select('id, name, team, gender, belt')
+    const [patternsRes, sparringRes, winnersRes] = await Promise.all([
+      sb.from('patterns_categories').select('*'),
+      sb.from('sparring_categories').select('*'),
+      sb.from('bracket_winners').select('*')
     ]);
 
-    if (teamsRes.error) throw new Error('Teams: ' + teamsRes.error.message);
+    if (patternsRes.error) throw new Error('patterns_categories: ' + patternsRes.error.message);
+    if (sparringRes.error) throw new Error('sparring_categories: ' + sparringRes.error.message);
 
-    allTeams = teamsRes.data || [];
-    allRankings = rankingsRes.data || [];
-    allCompetitors = compRes.data || [];
+    const patternsRows = (patternsRes.data || []).map(r => ({ ...r, _discipline: 'patterns' }));
+    const sparringRows = (sparringRes.data || []).map(r => ({ ...r, _discipline: 'sparring' }));
+    allRows = [...patternsRows, ...sparringRows];
+    allWinners = winnersRes.data || [];
 
     populateFilters();
     renderStats();
@@ -510,13 +522,13 @@ async function loadData() {
   } catch (err) {
     console.error('Load error:', err);
     document.getElementById('statusArea').innerHTML =
-      '<div class="status-bar status-error"><i class="fas fa-exclamation-triangle"></i> ' + err.message + '</div>';
+      '<div class="status-bar status-error"><i class="fas fa-exclamation-triangle"></i> ' + escapeHtml(err.message) + '</div>';
   }
 }
 
 function populateFilters() {
-  const teamSet = new Set(allTeams.map(t => t.team_name).filter(Boolean));
-  const catSet = new Set(allTeams.map(t => t.category).filter(Boolean));
+  const teamSet = new Set(allRows.map(r => (r.team || '').trim()).filter(Boolean));
+  const catSet = new Set(allRows.map(r => (r.category || '').trim()).filter(Boolean));
 
   const teamSelect = document.getElementById('filterTeam');
   const catSelect = document.getElementById('filterCategory');
@@ -532,40 +544,41 @@ function populateFilters() {
   });
 }
 
-function getFilteredTeams() {
+function getFilteredRows() {
   const search = document.getElementById('filterSearch').value.trim().toLowerCase();
   const team = document.getElementById('filterTeam').value;
   const cat = document.getElementById('filterCategory').value;
   const disc = document.getElementById('filterDiscipline').value;
-  const gender = document.getElementById('filterGender').value;
 
-  return allTeams.filter(t => {
-    if (search && !(t.team_name || '').toLowerCase().includes(search)) return false;
-    if (team !== 'ALL' && t.team_name !== team) return false;
-    if (cat !== 'ALL' && t.category !== cat) return false;
-    if (disc !== 'ALL' && (t.discipline || '').toLowerCase() !== disc) return false;
-    if (gender !== 'ALL' && (t.gender || '').toLowerCase() !== gender) return false;
+  return allRows.filter(r => {
+    const t = (r.team || '').trim();
+    const c = (r.category || '').trim();
+    if (!t) return false;
+    if (search && !t.toLowerCase().includes(search)) return false;
+    if (team !== 'ALL' && t !== team) return false;
+    if (cat !== 'ALL' && c !== cat) return false;
+    if (disc !== 'ALL' && r._discipline !== disc) return false;
     return true;
   });
 }
 
 function renderStats() {
-  const filtered = getFilteredTeams();
-  const uniqueTeams = new Set(filtered.map(t => t.team_name));
-  const uniqueCats = new Set(filtered.map(t => t.category));
-  const patternsCount = filtered.filter(t => (t.discipline || '').toLowerCase() === 'patterns').length;
-  const sparringCount = filtered.filter(t => (t.discipline || '').toLowerCase() === 'sparring').length;
+  const filtered = getFilteredRows();
+  const uniqueTeams = new Set(filtered.map(r => (r.team || '').trim()));
+  const uniqueCats = new Set(filtered.map(r => (r.category || '').trim()));
+  const patternsCount = filtered.filter(r => r._discipline === 'patterns').length;
+  const sparringCount = filtered.filter(r => r._discipline === 'sparring').length;
 
   document.getElementById('statsBar').innerHTML =
     '<div class="stat-card"><div class="stat-value">' + uniqueTeams.size + '</div><div class="stat-label">Teams</div></div>' +
-    '<div class="stat-card" style="border-top-color:var(--accent-secondary)"><div class="stat-value" style="color:var(--accent-secondary)">' + filtered.length + '</div><div class="stat-label">Category Entries</div></div>' +
-    '<div class="stat-card" style="border-top-color:var(--patterns)"><div class="stat-value" style="color:var(--patterns)">' + uniqueCats.size + '</div><div class="stat-label">Unique Categories</div></div>' +
+    '<div class="stat-card" style="border-top-color:var(--accent-secondary)"><div class="stat-value" style="color:var(--accent-secondary)">' + filtered.length + '</div><div class="stat-label">Total Entries</div></div>' +
+    '<div class="stat-card" style="border-top-color:var(--accent-admin)"><div class="stat-value" style="color:var(--accent-admin)">' + uniqueCats.size + '</div><div class="stat-label">Categories</div></div>' +
     '<div class="stat-card" style="border-top-color:var(--patterns)"><div class="stat-value" style="color:var(--patterns)">' + patternsCount + '</div><div class="stat-label">Patterns</div></div>' +
     '<div class="stat-card" style="border-top-color:var(--sparring)"><div class="stat-value" style="color:var(--sparring)">' + sparringCount + '</div><div class="stat-label">Sparring</div></div>';
 }
 
 function renderTeams() {
-  const filtered = getFilteredTeams();
+  const filtered = getFilteredRows();
   const container = document.getElementById('teamsContainer');
   document.getElementById('statusArea').innerHTML = '';
 
@@ -575,18 +588,33 @@ function renderTeams() {
     return;
   }
 
+  // Group by team
   const grouped = {};
-  filtered.forEach(t => {
-    const teamName = t.team_name || 'Unknown Team';
+  filtered.forEach(r => {
+    const teamName = (r.team || '').trim();
+    if (!teamName) return;
     if (!grouped[teamName]) grouped[teamName] = [];
-    grouped[teamName].push(t);
+    grouped[teamName].push(r);
   });
 
   let html = '';
   Object.keys(grouped).sort().forEach(teamName => {
-    const entries = grouped[teamName];
-    const patternsCount = entries.filter(e => (e.discipline || '').toLowerCase() === 'patterns').length;
-    const sparringCount = entries.filter(e => (e.discipline || '').toLowerCase() === 'sparring').length;
+    const rows = grouped[teamName];
+    // Group rows by category + discipline
+    const catMap = {};
+    rows.forEach(r => {
+      const cat = (r.category || 'Unknown').trim();
+      const disc = r._discipline;
+      const key = disc + '|||' + cat;
+      if (!catMap[key]) catMap[key] = { category: cat, discipline: disc, names: new Set() };
+      // unique names in this category
+      const name = (r.name || '').trim();
+      if (name) catMap[key].names.add(name);
+    });
+
+    const categories = Object.values(catMap);
+    const patternsCount = categories.filter(c => c.discipline === 'patterns').length;
+    const sparringCount = categories.filter(c => c.discipline === 'sparring').length;
     const initial = teamName.charAt(0).toUpperCase();
 
     html += '<div class="team-card">' +
@@ -595,19 +623,25 @@ function renderTeams() {
           '<div class="team-icon">' + escapeHtml(initial) + '</div>' +
           '<div>' +
             '<div class="team-name">' + escapeHtml(teamName) + '</div>' +
-            '<div class="team-subtitle">' + entries.length + ' categor' + (entries.length !== 1 ? 'ies' : 'y') + '</div>' +
+            '<div class="team-subtitle">' + categories.length + ' categor' + (categories.length !== 1 ? 'ies' : 'y') + '</div>' +
           '</div>' +
         '</div>' +
         '<div class="team-badges">' +
           (patternsCount > 0 ? '<span class="badge badge-patterns"><i class="fas fa-chess-board"></i> ' + patternsCount + ' Patterns</span>' : '') +
           (sparringCount > 0 ? '<span class="badge badge-sparring"><i class="fas fa-fist-raised"></i> ' + sparringCount + ' Sparring</span>' : '') +
-          '<span class="badge badge-count"><i class="fas fa-list"></i> ' + entries.length + ' total</span>' +
+          '<span class="badge badge-count"><i class="fas fa-list"></i> ' + categories.length + ' total</span>' +
         '</div>' +
       '</div>' +
-      '<div class="categories-grid">';
+      '<div class="categories-list">';
 
-    entries.forEach(entry => {
-      html += renderCategoryCard(entry);
+    // Sort categories: patterns first, then sparring, then alphabetically
+    categories.sort((a, b) => {
+      if (a.discipline !== b.discipline) return a.discipline === 'patterns' ? -1 : 1;
+      return a.category.localeCompare(b.category);
+    });
+
+    categories.forEach(cat => {
+      html += renderCategoryRow(teamName, cat);
     });
 
     html += '</div></div>';
@@ -617,56 +651,58 @@ function renderTeams() {
   attachRankingHandlers();
 }
 
-function renderCategoryCard(entry) {
-  const disc = (entry.discipline || '').toLowerCase();
+function renderCategoryRow(teamName, cat) {
+  const disc = cat.discipline;
   const discClass = disc === 'patterns' ? 'disc-patterns' : 'disc-sparring';
   const discTagClass = disc === 'patterns' ? 'patterns' : 'sparring';
-  const discLabel = disc === 'patterns' ? 'Patterns' : disc === 'sparring' ? 'Sparring' : '—';
-  const discIcon = disc === 'patterns' ? 'fa-chess-board' : disc === 'sparring' ? 'fa-fist-raised' : 'fa-question';
+  const discLabel = disc === 'patterns' ? 'Patterns' : 'Sparring';
+  const discIcon = disc === 'patterns' ? 'fa-chess-board' : 'fa-fist-raised';
+  const categoryName = cat.category;
+  const namesArr = Array.from(cat.names).sort();
 
-  const teamName = entry.team_name || '';
-  const category = entry.category || '';
-  const key = teamName + '|||' + category;
-  const existingRankings = allRankings.filter(r =>
-    r.team_name === teamName && r.category_name === category
-  );
-  const rankMap = {
-    1: existingRankings.find(r => r.rank_position === 1),
-    2: existingRankings.find(r => r.rank_position === 2),
-    3: existingRankings.find(r => r.rank_position === 3),
-    '3b': existingRankings.find(r => r.rank_position === 4)
-  };
-
-  const competitorsForTeam = allCompetitors.filter(c =>
-    (c.team || '').toUpperCase() === teamName.toUpperCase()
+  // Find existing winners for this team+category+discipline
+  const bracketType = disc === 'patterns' ? 'Patterns' : 'Sparring';
+  const existingWinner = allWinners.find(w =>
+    w.category === categoryName && w.bracket_type === bracketType
   );
 
-  const buildSelect = (position, current) => {
-    const currentVal = current ? current.competitor_id : '';
-    const pendingKey = key + '|' + position;
-    const pendingVal = pendingChanges[pendingKey];
-    const effectiveVal = pendingVal !== undefined ? pendingVal : currentVal;
+  const buildSelect = (position, currentValue) => {
+    const pendingKey = teamName + '|||' + categoryName + '|||' + disc + '|' + position;
+    const effectiveVal = pendingChanges[pendingKey] !== undefined ? pendingChanges[pendingKey] : (currentValue || '');
     const hasValue = effectiveVal !== '' && effectiveVal !== null;
 
-    let options = '<option value="">— Select competitor —</option>';
-    competitorsForTeam.forEach(c => {
-      const selected = String(c.id) === String(effectiveVal) ? 'selected' : '';
-      options += '<option value="' + c.id + '" ' + selected + '>' + escapeHtml(c.name) + ' (' + escapeHtml(c.belt || '—') + ')</option>';
+    let options = '<option value="">— Select —</option>';
+    namesArr.forEach(n => {
+      const selected = n === effectiveVal ? 'selected' : '';
+      options += '<option value="' + escapeAttr(n) + '" ' + selected + '>' + escapeHtml(n) + '</option>';
     });
 
-    return '<select class="rank-select ' + (hasValue ? 'has-value' : '') + '" data-team="' + escapeAttr(teamName) + '" data-category="' + escapeAttr(category) + '" data-position="' + position + '">' + options + '</select>';
+    return '<div class="rank-slot ' + (hasValue ? 'has-value' : '') + '" data-team="' + escapeAttr(teamName) + '" data-category="' + escapeAttr(categoryName) + '" data-discipline="' + disc + '" data-position="' + position + '">' +
+      '<div class="rank-medal rank-' + position + '">' + position + '</div>' +
+      '<select class="rank-select">' + options + '</select>' +
+    '</div>';
   };
 
-  return '<div class="category-card ' + discClass + '">' +
-    '<div class="category-header">' +
-      '<div class="category-name"><i class="fas ' + discIcon + '"></i> ' + escapeHtml(category) + '</div>' +
-      '<span class="category-disc-tag ' + discTagClass + '">' + discLabel + '</span>' +
+  const p1 = existingWinner ? existingWinner.placement_1 : '';
+  const p2 = existingWinner ? existingWinner.placement_2 : '';
+  const p3a = existingWinner ? existingWinner.placement_3a : '';
+  const p3b = existingWinner ? existingWinner.placement_3b : '';
+
+  return '<div class="category-row ' + discClass + '">' +
+    '<div class="category-info">' +
+      '<div class="category-name">' +
+        '<span class="category-disc-tag ' + discTagClass + '"><i class="fas ' + discIcon + '"></i> ' + discLabel + '</span>' +
+        escapeHtml(categoryName) +
+      '</div>' +
+      '<div class="category-meta">' +
+        '<span><i class="fas fa-users"></i> ' + namesArr.length + ' competitor' + (namesArr.length !== 1 ? 's' : '') + '</span>' +
+      '</div>' +
     '</div>' +
-    '<div class="rankings-list">' +
-      '<div class="ranking-row"><div class="rank-medal rank-1">1</div>' + buildSelect(1, rankMap[1]) + '</div>' +
-      '<div class="ranking-row"><div class="rank-medal rank-2">2</div>' + buildSelect(2, rankMap[2]) + '</div>' +
-      '<div class="ranking-row"><div class="rank-medal rank-3">3</div>' + buildSelect(3, rankMap[3]) + '</div>' +
-      '<div class="ranking-row"><div class="rank-medal rank-3">3</div>' + buildSelect(4, rankMap['3b']) + '</div>' +
+    '<div class="rankings-row">' +
+      buildSelect(1, p1) +
+      buildSelect(2, p2) +
+      buildSelect(3, p3a) +
+      buildSelect(4, p3b) +
     '</div>' +
   '</div>';
 }
@@ -679,19 +715,21 @@ function attachRankingHandlers() {
 
 function handleRankingChange(e) {
   const sel = e.target;
-  const teamName = sel.dataset.team;
-  const category = sel.dataset.category;
-  const position = parseInt(sel.dataset.position);
-  const competitorId = sel.value || null;
-  const key = teamName + '|||' + category + '|' + position;
+  const slot = sel.closest('.rank-slot');
+  const teamName = slot.dataset.team;
+  const category = slot.dataset.category;
+  const disc = slot.dataset.discipline;
+  const position = parseInt(slot.dataset.position);
+  const value = sel.value || '';
+  const key = teamName + '|||' + category + '|||' + disc + '|' + position;
 
-  if (competitorId) {
-    sel.classList.add('has-value');
+  if (value) {
+    slot.classList.add('has-value');
   } else {
-    sel.classList.remove('has-value');
+    slot.classList.remove('has-value');
   }
 
-  pendingChanges[key] = competitorId;
+  pendingChanges[key] = value;
   updateSaveBar();
 }
 
@@ -737,36 +775,62 @@ async function saveAllRankings() {
   }
 
   try {
-    const ops = [];
+    // Group changes by (category, bracket_type)
+    const grouped = {};
     for (const key in pendingChanges) {
       const parts = key.split('|');
       const teamName = parts[0];
       const category = parts[1];
-      const position = parseInt(parts[2]);
-      const competitorId = pendingChanges[key];
+      const disc = parts[2];
+      const position = parseInt(parts[3]);
+      const value = pendingChanges[key];
+      const bracketType = disc === 'patterns' ? 'Patterns' : 'Sparring';
+      const groupKey = category + '|||' + bracketType;
 
-      const existing = allRankings.find(r =>
-        r.team_name === teamName && r.category_name === category && r.rank_position === position
-      );
-
-      if (!competitorId) {
+      if (!grouped[groupKey]) {
+        grouped[groupKey] = { category, bracket_type: bracketType, placement_1: null, placement_2: null, placement_3a: null, placement_3b: null };
+        // Pre-fill with existing
+        const existing = allWinners.find(w => w.category === category && w.bracket_type === bracketType);
         if (existing) {
-          ops.push(sb.from('team_rankings').delete().eq('id', existing.id));
+          grouped[groupKey].placement_1 = existing.placement_1;
+          grouped[groupKey].placement_2 = existing.placement_2;
+          grouped[groupKey].placement_3a = existing.placement_3a;
+          grouped[groupKey].placement_3b = existing.placement_3b;
+          grouped[groupKey].id = existing.id;
         }
-      } else {
-        const comp = allCompetitors.find(c => String(c.id) === String(competitorId));
-        const payload = {
-          team_name: teamName,
-          category_name: category,
-          rank_position: position,
-          competitor_id: competitorId,
-          competitor_name: comp ? comp.name : null
-        };
-        if (existing) {
-          ops.push(sb.from('team_rankings').update(payload).eq('id', existing.id));
+      }
+
+      if (position === 1) grouped[groupKey].placement_1 = value || null;
+      else if (position === 2) grouped[groupKey].placement_2 = value || null;
+      else if (position === 3) grouped[groupKey].placement_3a = value || null;
+      else if (position === 4) grouped[groupKey].placement_3b = value || null;
+    }
+
+    const ops = [];
+    for (const groupKey in grouped) {
+      const row = grouped[groupKey];
+      const hasAny = row.placement_1 || row.placement_2 || row.placement_3a || row.placement_3b;
+
+      if (row.id) {
+        if (hasAny) {
+          ops.push(sb.from('bracket_winners').update({
+            placement_1: row.placement_1,
+            placement_2: row.placement_2,
+            placement_3a: row.placement_3a,
+            placement_3b: row.placement_3b
+          }).eq('id', row.id));
         } else {
-          ops.push(sb.from('team_rankings').insert([payload]));
+          ops.push(sb.from('bracket_winners').delete().eq('id', row.id));
         }
+      } else if (hasAny) {
+        ops.push(sb.from('bracket_winners').insert([{
+          category: row.category,
+          bracket_type: row.bracket_type,
+          placement_1: row.placement_1,
+          placement_2: row.placement_2,
+          placement_3a: row.placement_3a,
+          placement_3b: row.placement_3b
+        }]));
       }
     }
 
@@ -776,7 +840,7 @@ async function saveAllRankings() {
       throw new Error(errors[0].error.message);
     }
 
-    showToast('✓ Saved ' + Object.keys(pendingChanges).length + ' ranking change(s)', 'success');
+    showToast('✓ Saved ' + Object.keys(grouped).length + ' ranking(s)', 'success');
     pendingChanges = {};
     updateSaveBar();
     await loadData();
@@ -809,13 +873,11 @@ document.getElementById('filterSearch').addEventListener('input', () => { render
 document.getElementById('filterTeam').addEventListener('change', () => { renderStats(); renderTeams(); });
 document.getElementById('filterCategory').addEventListener('change', () => { renderStats(); renderTeams(); });
 document.getElementById('filterDiscipline').addEventListener('change', () => { renderStats(); renderTeams(); });
-document.getElementById('filterGender').addEventListener('change', () => { renderStats(); renderTeams(); });
 document.getElementById('clearFiltersBtn').addEventListener('click', () => {
   document.getElementById('filterSearch').value = '';
   document.getElementById('filterTeam').value = 'ALL';
   document.getElementById('filterCategory').value = 'ALL';
   document.getElementById('filterDiscipline').value = 'ALL';
-  document.getElementById('filterGender').value = 'ALL';
   renderStats();
   renderTeams();
 });
