@@ -85,6 +85,7 @@ main { padding: 2rem 1rem; max-width: 1400px; margin: 0 auto; }
 .btn-success:hover { background-color: #059669; transform: translateY(-1px); }
 .btn-back { background-color: rgba(255,255,255,0.1); color: var(--text-main); border: 1px solid rgba(255,255,255,0.2); font-size: 0.9rem; }
 .btn-back:hover { background-color: var(--bg-body); color: white; }
+.btn-sm { padding: 0.35rem 0.75rem; font-size: 0.8rem; }
 
 .filter-card {
   background-color: var(--bg-panel);
@@ -132,6 +133,200 @@ select:focus, input[type="text"]:focus {
   box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
 }
 select option { background-color: var(--bg-panel); color: var(--text-main); }
+
+/* Category Picker */
+.category-picker {
+  background-color: var(--bg-panel);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 2px solid var(--accent-admin);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+.picker-header {
+  background: linear-gradient(135deg, var(--accent-admin), #6d28d9);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.picker-header h2 {
+  font-size: 1.2rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.picker-toggle {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.picker-toggle:hover { background: rgba(255,255,255,0.3); }
+.picker-count {
+  background: rgba(255,255,255,0.25);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: white;
+}
+.picker-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  background: var(--bg-panel);
+}
+.picker-body.open {
+  max-height: 2000px;
+  border-top: var(--border);
+}
+.picker-controls {
+  padding: 1rem 1.5rem;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  border-bottom: 1px dashed rgba(255,255,255,0.1);
+  background: rgba(0,0,0,0.15);
+}
+.picker-search {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+.picker-search input {
+  padding-left: 36px;
+}
+.picker-search i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+.picker-disc-filter {
+  display: flex;
+  gap: 6px;
+}
+.disc-chip {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: var(--transition);
+  background: rgba(255,255,255,0.08);
+  color: var(--text-muted);
+}
+.disc-chip:hover { background: rgba(255,255,255,0.15); }
+.disc-chip.active-patterns { background: rgba(59,130,246,0.2); color: var(--patterns); border-color: var(--patterns); }
+.disc-chip.active-sparring { background: rgba(236,72,153,0.2); color: var(--sparring); border-color: var(--sparring); }
+.disc-chip.active-all { background: rgba(139,92,246,0.2); color: var(--accent-admin); border-color: var(--accent-admin); }
+
+.picker-list {
+  padding: 1rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.picker-list::-webkit-scrollbar { width: 8px; }
+.picker-list::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+.picker-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(0,0,0,0.2);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: var(--transition);
+  user-select: none;
+}
+.picker-item:hover {
+  background: rgba(0,0,0,0.3);
+  border-color: rgba(255,255,255,0.2);
+}
+.picker-item.checked {
+  background: rgba(139,92,246,0.15);
+  border-color: var(--accent-admin);
+}
+.picker-item.disc-patterns { border-left: 3px solid var(--patterns); }
+.picker-item.disc-sparring { border-left: 3px solid var(--sparring); }
+.picker-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-admin);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.picker-item-info { flex: 1; min-width: 0; }
+.picker-item-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.picker-item-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+.picker-item-meta .tag {
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.picker-item-meta .tag.patterns { background: rgba(59,130,246,0.2); color: var(--patterns); }
+.picker-item-meta .tag.sparring { background: rgba(236,72,153,0.2); color: var(--sparring); }
+.picker-item-count {
+  background: rgba(255,255,255,0.1);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.picker-footer {
+  padding: 1rem 1.5rem;
+  background: rgba(0,0,0,0.2);
+  border-top: var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.picker-footer-info {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.picker-footer-info strong { color: var(--accent-admin); }
 
 .stats-bar {
   display: grid;
@@ -486,6 +681,7 @@ select option { background-color: var(--bg-panel); color: var(--text-main); }
 @media (max-width: 768px) {
   .nav-container { flex-direction: column; align-items: flex-start; }
   .category-header { flex-direction: column; align-items: flex-start; }
+  .picker-list { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -503,45 +699,38 @@ select option { background-color: var(--bg-panel); color: var(--text-main); }
 </header>
 
 <main>
-  <div class="filter-card">
-    <h2><i class="fas fa-filter" style="color:var(--accent-primary)"></i> Filters</h2>
-    <div class="filter-grid">
-      <div class="filter-group">
-        <label><i class="fas fa-search"></i> Search Category</label>
-        <input type="text" id="filterSearch" placeholder="Type category name..." />
+  <!-- CATEGORY PICKER -->
+  <div class="category-picker" id="categoryPicker">
+    <div class="picker-header" onclick="togglePicker()">
+      <h2><i class="fas fa-list-check"></i> Pick Categories to Display</h2>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span class="picker-count" id="pickerCountBadge">0 selected</span>
+        <button class="picker-toggle" id="pickerToggleBtn">
+          <i class="fas fa-chevron-down" id="pickerToggleIcon"></i>
+          <span id="pickerToggleText">Open</span>
+        </button>
       </div>
-      <div class="filter-group">
-        <label><i class="fas fa-medal"></i> Discipline</label>
-        <select id="filterDiscipline">
-          <option value="ALL">All Disciplines</option>
-          <option value="patterns">Patterns (Tul)</option>
-          <option value="sparring">Sparring (Matsogi)</option>
-        </select>
+    </div>
+    <div class="picker-body" id="pickerBody">
+      <div class="picker-controls">
+        <div class="picker-search">
+          <i class="fas fa-search"></i>
+          <input type="text" id="pickerSearch" placeholder="Search category name..." oninput="renderPickerList()" />
+        </div>
+        <div class="picker-disc-filter">
+          <div class="disc-chip active-all" data-disc="ALL" onclick="setPickerDiscFilter('ALL')">All</div>
+          <div class="disc-chip" data-disc="patterns" onclick="setPickerDiscFilter('patterns')"><i class="fas fa-chess-board"></i> Patterns</div>
+          <div class="disc-chip" data-disc="sparring" onclick="setPickerDiscFilter('sparring')"><i class="fas fa-fist-raised"></i> Sparring</div>
+        </div>
+        <button class="btn btn-success btn-sm" onclick="selectAllPicker()"><i class="fas fa-check-double"></i> Select All</button>
+        <button class="btn btn-secondary btn-sm" onclick="deselectAllPicker()"><i class="fas fa-times"></i> Deselect All</button>
       </div>
-      <div class="filter-group">
-        <label><i class="fas fa-users"></i> Team</label>
-        <select id="filterTeam"><option value="ALL">All Teams</option></select>
-      </div>
-      <div class="filter-group">
-        <label><i class="fas fa-trophy"></i> Rankings Status</label>
-        <select id="filterRankingStatus">
-          <option value="ALL">All Categories</option>
-          <option value="ranked">Only Ranked (has placements)</option>
-          <option value="unranked">Only Unranked (no placements)</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label><i class="fas fa-sort-numeric-up"></i> Min. Competitors</label>
-        <select id="filterMinCount">
-          <option value="0">Any</option>
-          <option value="2">2+</option>
-          <option value="3">3+</option>
-          <option value="4">4+</option>
-          <option value="5">5+</option>
-        </select>
-      </div>
-      <div class="filter-group" style="align-self: flex-end;">
-        <button class="btn btn-secondary" id="clearFiltersBtn" style="width:100%;"><i class="fas fa-times"></i> Clear Filters</button>
+      <div class="picker-list" id="pickerList"></div>
+      <div class="picker-footer">
+        <div class="picker-footer-info">
+          Showing <strong id="pickerShowingCount">0</strong> of <strong id="pickerTotalCount">0</strong> categories
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="applyPickerAndClose()"><i class="fas fa-eye"></i> Apply & View</button>
       </div>
     </div>
   </div>
@@ -565,6 +754,9 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let allCategories = [];
 let allWinners = [];
 let pendingChanges = {};
+let pickerOpen = false;
+let pickerDiscFilter = 'ALL';
+let selectedCategoryKeys = new Set(); // keys like "patterns|||CategoryName"
 
 async function loadData() {
   document.getElementById('statusArea').innerHTML = '<div class="status-bar status-info"><span class="loading"></span> Loading data...</div>';
@@ -586,7 +778,7 @@ async function loadData() {
       const catName = (row.category || 'Unknown').trim();
       const key = 'patterns|||' + catName;
       if (!catMap[key]) {
-        catMap[key] = { category: catName, discipline: 'patterns', competitors: [] };
+        catMap[key] = { category: catName, discipline: 'patterns', competitors: [], key: key };
       }
       const name = (row.name || '').trim();
       if (name) {
@@ -603,7 +795,7 @@ async function loadData() {
       const catName = (row.category || 'Unknown').trim();
       const key = 'sparring|||' + catName;
       if (!catMap[key]) {
-        catMap[key] = { category: catName, discipline: 'sparring', competitors: [] };
+        catMap[key] = { category: catName, discipline: 'sparring', competitors: [], key: key };
       }
       const name = (row.name || '').trim();
       if (name) {
@@ -620,11 +812,20 @@ async function loadData() {
     allCategories.forEach(c => {
       c.competitors.sort((a, b) => (a.position || 0) - (b.position || 0));
     });
-    allCategories.sort((a, b) => a.category.localeCompare(b.category));
+    allCategories.sort((a, b) => {
+      if (a.discipline !== b.discipline) return a.discipline === 'patterns' ? -1 : 1;
+      return a.category.localeCompare(b.category);
+    });
 
     allWinners = winnersRes.data || [];
 
-    populateFilters();
+    // If no selection yet, select all by default
+    if (selectedCategoryKeys.size === 0) {
+      allCategories.forEach(c => selectedCategoryKeys.add(c.key));
+    }
+
+    renderPickerList();
+    updatePickerBadge();
     renderStats();
     renderCategories();
   } catch (err) {
@@ -634,56 +835,132 @@ async function loadData() {
   }
 }
 
-function populateFilters() {
-  const teamSet = new Set();
-  allCategories.forEach(c => c.competitors.forEach(comp => {
-    if (comp.team) teamSet.add(comp.team);
-  }));
-
-  const teamSelect = document.getElementById('filterTeam');
-  teamSelect.innerHTML = '<option value="ALL">All Teams (' + teamSet.size + ')</option>';
-  Array.from(teamSet).sort().forEach(t => {
-    teamSelect.innerHTML += '<option value="' + escapeAttr(t) + '">' + escapeHtml(t) + '</option>';
-  });
+// ============ PICKER ============
+function togglePicker() {
+  pickerOpen = !pickerOpen;
+  const body = document.getElementById('pickerBody');
+  const icon = document.getElementById('pickerToggleIcon');
+  const text = document.getElementById('pickerToggleText');
+  if (pickerOpen) {
+    body.classList.add('open');
+    icon.className = 'fas fa-chevron-up';
+    text.textContent = 'Close';
+  } else {
+    body.classList.remove('open');
+    icon.className = 'fas fa-chevron-down';
+    text.textContent = 'Open';
+  }
 }
 
-function getFilteredCategories() {
-  const search = document.getElementById('filterSearch').value.trim().toLowerCase();
-  const disc = document.getElementById('filterDiscipline').value;
-  const team = document.getElementById('filterTeam').value;
-  const minCount = parseInt(document.getElementById('filterMinCount').value) || 0;
-  const rankingStatus = document.getElementById('filterRankingStatus').value;
-
-  return allCategories.filter(c => {
-    if (search && !c.category.toLowerCase().includes(search)) return false;
-    if (disc !== 'ALL' && c.discipline !== disc) return false;
-    if (team !== 'ALL' && !c.competitors.some(comp => comp.team === team)) return false;
-    if (minCount > 0 && c.competitors.length < minCount) return false;
-
-    if (rankingStatus !== 'ALL') {
-      const bracketType = c.discipline === 'patterns' ? 'Patterns' : 'Sparring';
-      const existingWinner = allWinners.find(w =>
-        w.category === c.category && w.bracket_type === bracketType
-      );
-      const hasRankings = existingWinner && (existingWinner.placement_1 || existingWinner.placement_2 || existingWinner.placement_3a || existingWinner.placement_3b);
-      if (rankingStatus === 'ranked' && !hasRankings) return false;
-      if (rankingStatus === 'unranked' && hasRankings) return false;
+function setPickerDiscFilter(disc) {
+  pickerDiscFilter = disc;
+  document.querySelectorAll('.disc-chip').forEach(c => {
+    c.classList.remove('active-all', 'active-patterns', 'active-sparring');
+    if (c.dataset.disc === disc) {
+      c.classList.add('active-' + disc);
     }
+  });
+  renderPickerList();
+}
 
+function getFilteredPickerCategories() {
+  const search = (document.getElementById('pickerSearch')?.value || '').trim().toLowerCase();
+  return allCategories.filter(c => {
+    if (pickerDiscFilter !== 'ALL' && c.discipline !== pickerDiscFilter) return false;
+    if (search && !c.category.toLowerCase().includes(search)) return false;
     return true;
   });
 }
 
+function renderPickerList() {
+  const list = document.getElementById('pickerList');
+  const filtered = getFilteredPickerCategories();
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted);font-style:italic;"><i class="fas fa-search"></i> No categories match your search</div>';
+  } else {
+    list.innerHTML = filtered.map(c => {
+      const checked = selectedCategoryKeys.has(c.key);
+      const discClass = c.discipline === 'patterns' ? 'disc-patterns' : 'disc-sparring';
+      const discLabel = c.discipline === 'patterns' ? 'Patterns' : 'Sparring';
+      const uniqueTeams = new Set(c.competitors.map(x => x.team).filter(Boolean));
+      return '<label class="picker-item ' + discClass + (checked ? ' checked' : '') + '" onclick="event.stopPropagation();">' +
+        '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="togglePickerItem(\'' + escapeAttr(c.key) + '\', this.checked, this)" />' +
+        '<div class="picker-item-info">' +
+          '<div class="picker-item-name">' + escapeHtml(c.category) + '</div>' +
+          '<div class="picker-item-meta">' +
+            '<span class="tag ' + c.discipline + '"><i class="fas fa-' + (c.discipline === 'patterns' ? 'chess-board' : 'fist-raised') + '"></i> ' + discLabel + '</span>' +
+            '<span>' + c.competitors.length + ' competitors</span>' +
+            '<span>' + uniqueTeams.size + ' teams</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="picker-item-count">' + c.competitors.length + '</div>' +
+      '</label>';
+    }).join('');
+  }
+
+  document.getElementById('pickerShowingCount').textContent = filtered.length;
+  document.getElementById('pickerTotalCount').textContent = allCategories.length;
+}
+
+function togglePickerItem(key, isChecked, checkboxEl) {
+  if (isChecked) {
+    selectedCategoryKeys.add(key);
+  } else {
+    selectedCategoryKeys.delete(key);
+  }
+  const item = checkboxEl.closest('.picker-item');
+  if (item) {
+    if (isChecked) item.classList.add('checked');
+    else item.classList.remove('checked');
+  }
+  updatePickerBadge();
+}
+
+function selectAllPicker() {
+  const filtered = getFilteredPickerCategories();
+  filtered.forEach(c => selectedCategoryKeys.add(c.key));
+  renderPickerList();
+  updatePickerBadge();
+}
+
+function deselectAllPicker() {
+  const filtered = getFilteredPickerCategories();
+  filtered.forEach(c => selectedCategoryKeys.delete(c.key));
+  renderPickerList();
+  updatePickerBadge();
+}
+
+function updatePickerBadge() {
+  const count = selectedCategoryKeys.size;
+  document.getElementById('pickerCountBadge').textContent = count + ' selected';
+}
+
+function applyPickerAndClose() {
+  togglePicker();
+  renderStats();
+  renderCategories();
+  // Scroll to categories
+  setTimeout(() => {
+    document.getElementById('categoriesContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 200);
+}
+
+// ============ DISPLAY ============
+function getVisibleCategories() {
+  return allCategories.filter(c => selectedCategoryKeys.has(c.key));
+}
+
 function renderStats() {
-  const filtered = getFilteredCategories();
-  const patternsCats = filtered.filter(c => c.discipline === 'patterns').length;
-  const sparringCats = filtered.filter(c => c.discipline === 'sparring').length;
-  const totalCompetitors = filtered.reduce((sum, c) => sum + c.competitors.length, 0);
+  const visible = getVisibleCategories();
+  const patternsCats = visible.filter(c => c.discipline === 'patterns').length;
+  const sparringCats = visible.filter(c => c.discipline === 'sparring').length;
+  const totalCompetitors = visible.reduce((sum, c) => sum + c.competitors.length, 0);
   const uniqueTeams = new Set();
-  filtered.forEach(c => c.competitors.forEach(comp => { if (comp.team) uniqueTeams.add(comp.team); }));
+  visible.forEach(c => c.competitors.forEach(comp => { if (comp.team) uniqueTeams.add(comp.team); }));
 
   let rankedCount = 0;
-  filtered.forEach(c => {
+  visible.forEach(c => {
     const bracketType = c.discipline === 'patterns' ? 'Patterns' : 'Sparring';
     const existingWinner = allWinners.find(w =>
       w.category === c.category && w.bracket_type === bracketType
@@ -694,7 +971,7 @@ function renderStats() {
   });
 
   document.getElementById('statsBar').innerHTML =
-    '<div class="stat-card"><div class="stat-value">' + filtered.length + '</div><div class="stat-label">Categories</div></div>' +
+    '<div class="stat-card"><div class="stat-value">' + visible.length + '</div><div class="stat-label">Categories Shown</div></div>' +
     '<div class="stat-card" style="border-top-color:var(--accent-secondary)"><div class="stat-value" style="color:var(--accent-secondary)">' + totalCompetitors + '</div><div class="stat-label">Competitors</div></div>' +
     '<div class="stat-card" style="border-top-color:var(--accent-admin)"><div class="stat-value" style="color:var(--accent-admin)">' + uniqueTeams.size + '</div><div class="stat-label">Teams</div></div>' +
     '<div class="stat-card" style="border-top-color:var(--accent-secondary)"><div class="stat-value" style="color:var(--accent-secondary)">' + rankedCount + '</div><div class="stat-label">Ranked</div></div>' +
@@ -703,18 +980,18 @@ function renderStats() {
 }
 
 function renderCategories() {
-  const filtered = getFilteredCategories();
+  const visible = getVisibleCategories();
   const container = document.getElementById('categoriesContainer');
   document.getElementById('statusArea').innerHTML = '';
 
-  if (filtered.length === 0) {
+  if (visible.length === 0) {
     container.innerHTML =
-      '<div class="empty-state"><i class="fas fa-inbox"></i><h3>No categories found</h3><p>Try adjusting your filters.</p></div>';
+      '<div class="empty-state"><i class="fas fa-filter"></i><h3>No categories selected</h3><p>Open the picker above and select the categories you want to view.</p></div>';
     return;
   }
 
   let html = '';
-  filtered.forEach(cat => {
+  visible.forEach(cat => {
     html += renderCategoryCard(cat);
   });
 
@@ -773,8 +1050,11 @@ function renderCategoryCard(cat) {
       options += '<option value="' + escapeAttr(c.name) + '" ' + selected + '>' + escapeHtml(c.name) + (c.team ? ' (' + escapeHtml(c.team) + ')' : '') + '</option>';
     });
 
+    // Medal shows "3" for both 3rd place slots (positions 3 and 4)
+    const medalLabel = (position === 3 || position === 4) ? '3' : position;
+
     return '<div class="rank-slot ' + (hasValue ? 'has-value' : '') + '" data-category="' + escapeAttr(catName) + '" data-discipline="' + disc + '" data-position="' + position + '">' +
-      '<div class="rank-medal rank-' + position + '">' + (position === 4 ? '3' : position) + '</div>' +
+      '<div class="rank-medal rank-' + position + '">' + medalLabel + '</div>' +
       '<select class="rank-select">' + options + '</select>' +
     '</div>';
   };
@@ -977,20 +1257,6 @@ function escapeHtml(s) {
 }
 function escapeAttr(s) { return escapeHtml(s); }
 
-document.getElementById('filterSearch').addEventListener('input', () => { renderStats(); renderCategories(); });
-document.getElementById('filterDiscipline').addEventListener('change', () => { renderStats(); renderCategories(); });
-document.getElementById('filterTeam').addEventListener('change', () => { renderStats(); renderCategories(); });
-document.getElementById('filterMinCount').addEventListener('change', () => { renderStats(); renderCategories(); });
-document.getElementById('filterRankingStatus').addEventListener('change', () => { renderStats(); renderCategories(); });
-document.getElementById('clearFiltersBtn').addEventListener('click', () => {
-  document.getElementById('filterSearch').value = '';
-  document.getElementById('filterDiscipline').value = 'ALL';
-  document.getElementById('filterTeam').value = 'ALL';
-  document.getElementById('filterMinCount').value = '0';
-  document.getElementById('filterRankingStatus').value = 'ALL';
-  renderStats();
-  renderCategories();
-});
 document.getElementById('refreshBtn').addEventListener('click', loadData);
 
 loadData();
